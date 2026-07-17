@@ -8,21 +8,29 @@ ruta_libros = CARPETA / "libros.json"
 def agregar_libro():
     with open(ruta_libros, "r") as archivo: #abro archivo
         libros = json.load(archivo)
-        try:    
-            
-            Nombre = str(input("INgrese el nombre del libro"))
-            
+        while True:    
+            Nombre = str(input("Ingrese el nombre del libro"))
+                
             if not Nombre:
                 print("El nombre no puede estar vacío.")
             elif len(Nombre) < 2:
                 print("El nombre es demasiado corto.")
+            else:
+                break
                 
-        except ValueError:
-            print("Ingrese un nombre valido")
             
         libros.append({
              "nombre": Nombre
         })
+        try:
+            Cantidad_Disponible = int(input("Ingrese la cantidad disponible: "))
+            if Cantidad_Disponible <= 0:
+                print("La cantidad no puede ser negativa o 0") 
+            
+        
+        except ValueError:
+            print("ingrese un valor valido.")
+        
             
     with open(ruta_libros, "w") as archivo: #guardo y cierro archivo
         json.dump(libros, archivo, indent=2)
@@ -37,6 +45,7 @@ def mostrar_libros():
         
     for libro in datos:
         print(libro["nombre"])
+        print(libro["cantidad"])
     
     return
         
@@ -52,7 +61,8 @@ def buscar_libro():
     
     for libro in datos:
         if libro_deseado == libro["nombre"]:
-            print(libro)
+            print(libro["nombre"])
+            print(libro["cantidad"])
     
 
  
