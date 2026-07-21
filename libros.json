@@ -1,11 +1,26 @@
 [
-  {
-    "nombre": "Juego De Tronos"
-  },
-  {
-    "nombre": "Matrix"
-  },
-  {
-    "nombre": "Harry Potter"
-  }
+    {
+        "id": 0,
+        "nombre": "Juego De Tronos",
+        "cantidad": 4,
+        "anio": 1996
+    },
+    {
+        "id": 1,
+        "nombre": "Matrix",
+        "cantidad": 2,
+        "anio": 1999
+    },
+    {
+        "id": 2,
+        "nombre": "Harry Potter",
+        "cantidad": 1,
+        "anio": 1997
+    },
+    {
+        "id": 3,
+        "nombre": "Habitos Atomicos",
+        "cantidad": 3,
+        "anio": 2018
+    }
 ]

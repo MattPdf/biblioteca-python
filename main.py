@@ -1,15 +1,45 @@
 from pathlib import Path
+from libro import Libro
 import json
 
-CARPETA = Path(__file__).parent #poniendolo asi tengo posibilidad de mas archivos jsnon
-
+CARPETA = Path(__file__).parent #poniendolo asi tengo posibilidad de mas archivos json
 ruta_libros = CARPETA / "libros.json"
+
+lista_libros = []
+lista_libros_dict = []
+
+
+
+def cargar_libros():
+    with open(ruta_libros, "r") as archivo:
+        libros = json.load(archivo)
+        
+        
+        for datos in libros:
+            libro = datos
+            lista_libros_dict.append(libro)
+            
+    
+        for datos in libros:
+            libro = Libro.desde_dict(datos)
+            lista_libros.append(libro)
+  
+cargar_libros()
   
 def agregar_libro():
-    with open(ruta_libros, "r") as archivo: #abro archivo
+    with open(ruta_libros, "r") as archivo: #abro archivo y guardo en variable
         libros = json.load(archivo)
-        while True:    
-            Nombre = str(input("Ingrese el nombre del libro"))
+        
+    id = 0
+
+    for valor in libros:
+        if "id" in valor:
+            id += 1
+
+    
+        
+    while True:    
+            Nombre = str(input("Ingrese el nombre del libro: "))
                 
             if not Nombre:
                 print("El nombre no puede estar vacío.")
@@ -18,22 +48,42 @@ def agregar_libro():
             else:
                 break
                 
+    while True:  
+            try:
+                Cantidad_Disponible = int(input("Ingrese la cantidad disponible: "))
+                if Cantidad_Disponible <= 0:
+                        print("La cantidad no puede ser negativa o 0")
+                else:
+                    break
             
-        libros.append({
-             "nombre": Nombre
-        })
-        try:
-            Cantidad_Disponible = int(input("Ingrese la cantidad disponible: "))
-            if Cantidad_Disponible <= 0:
-                print("La cantidad no puede ser negativa o 0") 
+            except ValueError:
+                print("ingrese un valor valido")
+                continue
+                
+    
+    
+    while True:
+            try:
+                anio = int(input("Ingrese el anio de creacion: "))
+                if anio <= 0:
+                        print("El anio no puede ser negativo o 0")
+                else:
+                    break
+                
+            except ValueError:
+                print("ingrese un valor valido")
+                continue
             
+    libro_nuevo = Libro(id, Nombre, Cantidad_Disponible, anio)
+    
+    libro_dict = libro_nuevo.to_dict()
+    lista_libros_dict.append(libro_dict)
         
-        except ValueError:
-            print("ingrese un valor valido.")
-        
-            
-    with open(ruta_libros, "w") as archivo: #guardo y cierro archivo
-        json.dump(libros, archivo, indent=2)
+    lista_libros.append(libro_nuevo)
+    
+    with open(ruta_libros, "w", encoding="utf-8") as f:
+       json.dump(lista_libros_dict, f, indent=4, ensure_ascii=False)
+    
         
     return
         
