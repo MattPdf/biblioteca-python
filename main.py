@@ -94,8 +94,10 @@ def mostrar_libros():
         datos = json.load(archivo)
         
     for libro in datos:
-        print(libro["nombre"])
-        print(libro["cantidad"])
+        print(f"El id del libro es: {libro["id"]}")
+        print(f"El nombre del libro es: {libro["nombre"]}")
+        print(f"La cantidad disponible es: {libro["cantidad"]}")
+        print("\n ------ \n")
     
     return
         
@@ -107,12 +109,69 @@ def buscar_libro():
     with open(ruta_libros, "r") as archivo:
         datos = json.load(archivo)
         
-    libro_deseado = str(input("Ingrese el nombre del libro que queres: "))
     
-    for libro in datos:
-        if libro_deseado == libro["nombre"]:
-            print(libro["nombre"])
-            print(libro["cantidad"])
+    def por_nombre():
+        while True:
+            libro_deseado = str(input("Ingrese el nombre del libro que queres: "))
+            if not libro_deseado:
+                print("El nombre no puede estar vacío.")
+                continue
+            elif len(libro_deseado) < 2:
+                print("El nombre es demasiado corto.")
+                continue
+            break
+        
+        for libro in datos:
+            if libro_deseado == libro["nombre"]:
+                print(libro["nombre"])
+                print(libro["cantidad"])
+                return
+            else:
+                print("Libro no encontrado, volve a intentar.")
+                return
+    
+    def por_id():
+        try:
+            libro_id = int(input("Ingrese el Id del libro: "))
+            
+        except ValueError:
+            print("Ingrese un valor valido.")
+            
+            
+        for libro in datos:
+            if libro_id == libro["id"]:
+                print(f"El id del libro es: {libro["id"]}")
+                print(f"El nombre del libro es: {libro["nombre"]}")
+                print(f"La cantidad disponible es: {libro["cantidad"]}")
+                return
+            else:
+                print("Libro no encontrado, volve a intentar.")
+                return
+            
+            
+    while True:
+        print("1. Por Nombre")
+        print("2. Por Id")
+        print("3. Volver al menu")
+        try:
+            eleccion = int(input("Ingrese el numero de la manera que te gustaria buscar el libro: "))
+        except ValueError:
+            print("Ingrese un valor valido.")
+        if eleccion == 1:
+            por_nombre()
+        elif eleccion == 2:
+            por_id()
+        elif eleccion == 3:
+            break
+    
+        else:
+            print("Ingrese una opcion valida")
+            continue
+        
+        
+    return
+    
+    
     
 
  

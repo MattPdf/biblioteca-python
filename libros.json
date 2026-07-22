@@ -22,5 +22,11 @@
         "nombre": "Habitos Atomicos",
         "cantidad": 3,
         "anio": 2018
+    },
+    {
+        "id": 4,
+        "nombre": "Evangelion",
+        "cantidad": 4,
+        "anio": 1995
     }
 ]
