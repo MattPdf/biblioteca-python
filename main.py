@@ -122,13 +122,19 @@ def buscar_libro():
             break
         
         for libro in datos:
-            if libro_deseado == libro["nombre"]:
-                print(libro["nombre"])
-                print(libro["cantidad"])
+            if libro_deseado.lower() == libro["nombre"].lower():
+                encontrado = True
+                print("\n -------------")
+                print(f"Id unico: {libro["id"]}")
+                print(f"Nombre : {libro["nombre"]}")
+                print(f"Cantidad disponible: {libro["cantidad"]}")
+                print("\n -------------")
                 return
-            else:
-                print("Libro no encontrado, volve a intentar.")
-                return
+        
+        if not encontrado:
+            print("Libro no encontrado")
+            return        
+
     
     def por_id():
         try:
@@ -140,13 +146,17 @@ def buscar_libro():
             
         for libro in datos:
             if libro_id == libro["id"]:
-                print(f"El id del libro es: {libro["id"]}")
-                print(f"El nombre del libro es: {libro["nombre"]}")
-                print(f"La cantidad disponible es: {libro["cantidad"]}")
+                encontrado = True
+                print("\n -------------")
+                print(f"Id unico: {libro["id"]}")
+                print(f"Nombre : {libro["nombre"]}")
+                print(f"Cantidad disponible: {libro["cantidad"]}")
+                print("\n -------------")
                 return
-            else:
-                print("Libro no encontrado, volve a intentar.")
-                return
+            
+        if not encontrado:
+            print("Libro no encontrado")
+            return        
             
             
     while True:
@@ -176,10 +186,36 @@ def buscar_libro():
 
  
 def prestar_libro():
-    print("HOLA")
-
+    
+    #tengo que ver si puedo reutilizar el codigo sin necesidad de volver a escribirlo
+    
+    def por_nombre():
+        with open(ruta_libros, "r") as archivo:
+            datos = json.load(archivo)
+                
+            while True:
+                libro_deseado = str(input("Ingrese el nombre del libro que queres: "))
+                if not libro_deseado:
+                    print("El nombre no puede estar vacío.")
+                    continue
+                elif len(libro_deseado) < 2:
+                    print("El nombre es demasiado corto.")
+                    continue
+                break
+            
+            for libro in datos:
+                if libro_deseado.lower() == libro["nombre"].lower():
+                    encontrado = True
+                    libro.prestar()
+            
+            if not encontrado:
+                print("Libro no encontrado")
+                return   
+   
+    
 def devolver_libro():
-    print("HOLA")
+    pass
+    
 
 
 def eliminar_libro():
